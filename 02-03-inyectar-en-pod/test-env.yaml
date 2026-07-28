@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-env
+  labels:
+    app: test-env
+spec:
+  containers:
+    - name: test-env
+      image: nginx:alpine
+      env:
+        - name: FOUNDRY_MODEL
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: FOUNDRY_MODEL
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: API_KEY

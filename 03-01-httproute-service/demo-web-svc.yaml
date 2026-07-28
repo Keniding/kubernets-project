@@ -1,0 +1,13 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: demo-web-route
+spec:
+  parentRefs:
+    - name: eg # nombre del Gateway creado por el quickstart
+  hostnames:
+  - "demo.local"
+  rules:
+    - backendRefs:
+      - name: demo-web-svc
+        port: 80
